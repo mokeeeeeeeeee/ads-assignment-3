@@ -25,7 +25,7 @@ def make_grid(rows: int, cols: int, fill: Any = 0) -> list[list[Any]]:
     Target Time Complexity: O(rows * cols)
     """
     # TODO (Commit 3): Build rows independent inner lists
-    pass
+    return [[fill] * cols for _ in range(rows)]
 
 
 class DynamicArray:
@@ -71,7 +71,11 @@ class DynamicArray:
             `k += self._n` before checking bounds (e.g., `arr[-1]` is the last item).
         """
         # TODO (Commit 3, then extend in Commit 4 for negative indices)
-        pass
+        if k<0:
+            k+= self._n
+        if not 0 <= k < self._n:
+            raise IndexError('invalid index')
+        return self._A[k]
 
     def append(self, obj: Any) -> None:
         """Add object to end of the array in O(1)* amortized time.
@@ -81,7 +85,10 @@ class DynamicArray:
           - Store `obj` at `self._A[self._n]` and increment `self._n`.
         """
         # TODO (Commit 3)
-        pass
+        if self._n == self._capacity:
+            self._resize(2 * self._capacity)
+        self._A[self._n] = obj
+        self._n +=1 
 
     def _resize(self, c: int) -> None:
         """Resize internal array to capacity c (nonpublic utility).
@@ -92,7 +99,11 @@ class DynamicArray:
           - Set `self._A = B` and `self._capacity = c`.
         """
         # TODO (Commit 3)
-        pass
+        B = self._make_array(c)
+        for i in range(self._n):
+            B[i] = self._A[i]
+        self._A = B
+        self._capacity = c
 
     # --- Commit 4 (Problem 2: insert & pop with shrinking) ---
 
